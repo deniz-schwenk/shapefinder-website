@@ -1,169 +1,169 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shapefinder: Image Tracing, das Teile erkennt</title>
-<meta name="description" content="Shapefinder macht aus einem Foto eine Vektorzeichnung mit benannten Ebenen. Es läuft als MCP-Server auf deinem Rechner, in dem KI-Agenten, den du schon hast.">
-<link rel="alternate" hreflang="de" href="index.html">
-<link rel="alternate" hreflang="en" href="en.html">
+<title>Shapefinder: image tracing that knows the parts</title>
+<meta name="description" content="Shapefinder turns a photo into a vector drawing with named layers. It runs as an MCP server on your computer, inside the AI agent you already use.">
+<link rel="alternate" hreflang="de" href="de.html">
+<link rel="alternate" hreflang="en" href="index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%231d3fd6' stroke-width='3'/%3E%3Cpath fill='white' stroke='%231d3fd6' stroke-width='2' d='M12 1h8v8h-8zM12 23h8v8h-8z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="seite.css">
 </head>
 <body>
-<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<a class="sprung" href="#inhalt">Skip to content</a>
 <header class="kopf">
   <a class="wortmarke" href="#oben">Shapefinder</a>
-  <nav aria-label="Seite">
-    <a href="#vergleich">Vergleich</a>
-    <a href="#ebenen">Ebenen</a>
-    <a href="#stile">Stile</a>
-    <a href="#drehen">Drehen</a>
-    <a class="immer" href="#einrichten">Einrichten</a>
-    <a class="immer" href="en.html" lang="en" hreflang="en">English</a>
+  <nav aria-label="Page">
+    <a href="#vergleich">Compare</a>
+    <a href="#ebenen">Layers</a>
+    <a href="#stile">Styles</a>
+    <a href="#drehen">Rotate</a>
+    <a class="immer" href="#einrichten">Set up</a>
+    <a class="immer" href="de.html" lang="de" hreflang="de">Deutsch</a>
   </nav>
 </header>
 
 <main id="inhalt">
 <section class="held" id="oben">
   <div class="heldtext">
-    <h1>Image Tracing, das Teile erkennt</h1>
+    <h1>Image tracing that knows the parts</h1>
     <div>
-      <p>Gib deinem KI-Agenten ein Foto. Du bekommst ein SVG zurück, in dem der Drehknopf „Main knob“ heißt und eine eigene Ebene ist.</p>
-      <p class="knoepfe"><a class="knopf voll" href="#einrichten">Einrichten</a> <a class="knopf" href="#vergleich">Unterschied ansehen</a></p>
+      <p>Give your AI agent a photo. You get back an SVG in which the dial knob is called “Main knob” and sits on its own layer.</p>
+      <p class="knoepfe"><a class="knopf voll" href="#einrichten">Set up</a> <a class="knopf" href="#vergleich">See the difference</a></p>
     </div>
   </div>
   <figure class="tafel schieber">
-    <img src="assets/stile/tonal.svg" width="1344" height="864" alt="Vektorzeichnung eines Röhrenradios mit Holzgehäuse">
-    <img class="foto" src="assets/radio-foto.webp" width="1344" height="864" alt="Foto desselben Röhrenradios">
+    <img src="assets/stile/tonal.svg" width="1344" height="864" alt="Vector drawing of a valve radio with a wooden cabinet">
+    <img class="foto" src="assets/radio-foto.webp" width="1344" height="864" alt="Photo of the same valve radio">
     <span class="griff" aria-hidden="true"></span>
-    <input type="range" min="0" max="100" value="50" aria-label="Zwischen Foto und Zeichnung schieben">
-    <figcaption><span>Foto</span><span>SVG, 747 Pfade in 12 benannten Gruppen</span></figcaption>
+    <input type="range" min="0" max="100" value="50" aria-label="Slide between photo and drawing">
+    <figcaption><span>Photo</span><span>SVG, 747 paths in 12 named groups</span></figcaption>
   </figure>
-  <p class="fuss">Ein Foto, gezeichnet von Claude Opus 5.6 mit Shapefinder, nichts von Hand nachgebessert. Der Schriftzug des Herstellers ist im Foto übermalt.</p>
+  <p class="fuss">One photo, drawn by Claude Opus 5.6 using Shapefinder, with no manual touch-ups. The maker’s lettering has been painted out of the photo.</p>
 </section>
 
 <section class="abschnitt" id="vergleich">
   <div class="kopfzeile">
-    <h2>Farbinseln oder Bauteile</h2>
-    <p>Klassisches Tracing folgt den Farben im Bild. Was dabei herauskommt, sieht dem Foto ähnlich, aber kein Pfad weiß, wozu er gehört. Fahr über eine der beiden Zeichnungen: Dieselbe Stelle wird in beiden ausgewählt.</p>
+    <h2>Patches of colour, or parts</h2>
+    <p>Classic tracing follows the colours in the image. The result resembles the photo, but no path knows what it belongs to. Move over either drawing and the same spot is selected in both.</p>
   </div>
   <div class="paar">
-    <figure><div class="tafel" id="klassisch"></div><figcaption><b id="wort-k">Pfad</b><span>Einfaches Farbtracing, 1145 Pfade</span></figcaption></figure>
-    <figure><div class="tafel" id="teile"></div><figcaption><b id="wort-t">Main knob</b><span>Shapefinder, 747 Pfade, jeder in einem Teil</span></figcaption></figure>
+    <figure><div class="tafel" id="klassisch"></div><figcaption><b id="wort-k">Path</b><span>Simple colour tracing, 1145 paths</span></figcaption></figure>
+    <figure><div class="tafel" id="teile"></div><figcaption><b id="wort-t">Main knob</b><span>Shapefinder, 747 paths, each inside a part</span></figcaption></figure>
   </div>
-  <p class="fuss">Links ein selbst gerechnetes Beispiel: 16 Farben, jede zusammenhängende Farbfläche ein Pfad. Es ist keine Ausgabe von Illustrator und schwächer als dessen Bildnachzeichner.</p>
+  <p class="fuss">On the left is an example we computed ourselves: 16 colours, one path per connected patch. It is not Illustrator output, and it is weaker than Illustrator’s Image Trace.</p>
 
-  <h3>Und gegenüber dem Bildnachzeichner in Illustrator?</h3>
-  <div class="rolle" tabindex="0" role="region" aria-label="Vergleichstabelle">
+  <h3>And compared with Image Trace in Illustrator?</h3>
+  <div class="rolle" tabindex="0" role="region" aria-label="Comparison table">
   <table>
-    <thead><tr><td></td><th scope="col">Illustrator, Bildnachzeichner</th><th scope="col">Shapefinder</th></tr></thead>
+    <thead><tr><td></td><th scope="col">Illustrator Image Trace</th><th scope="col">Shapefinder</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Richtet sich nach</th><td>Farben und Kanten im Bild</td><td>den Teilen des Objekts, danach nach den Kanten im Foto</td></tr>
-      <tr><th scope="row">Ordnung im Ergebnis</th><td>Pfade, seit Version 29 auf Wunsch automatisch gruppiert</td><td>Ebenen mit Namen, je Teil eine</td></tr>
-      <tr><th scope="row">Nachbessern</th><td>Regler verstellen, danach Punkte von Hand</td><td>auf die Stelle zeigen und sagen, was nicht stimmt</td></tr>
-      <tr><th scope="row">Stile</th><td>Vorgaben für Farben, Graustufen, Schwarzweiß</td><td>zwölf Zeichenstile, jederzeit umschaltbar</td></tr>
-      <tr><th scope="row">Drehen</th><td>eigene Funktion <a href="https://www.adobe.com/learn/illustrator/web/generate-artwork-angles-with-turntable">Turntable</a>, für fertige Illustrationen</td><td>direkt aus dem Foto, <a href="#drehen">experimentell</a></td></tr>
-      <tr><th scope="row">Dauer</th><td>meist Sekunden</td><td>einige Minuten, dieses Radio knapp fünf</td></tr>
-      <tr><th scope="row">Stark bei</th><td>Logos, Scans, flacher Grafik, ganzen Szenen</td><td>Fotos eines einzelnen Gegenstands</td></tr>
-      <tr><th scope="row">Du brauchst</th><td>Illustrator</td><td>einen KI-Agenten mit MCP, zum Beispiel Claude Code</td></tr>
+      <tr><th scope="row">Follows</th><td>colours and edges in the image</td><td>the parts of the object, then the edges in the photo</td></tr>
+      <tr><th scope="row">Structure of the result</th><td>paths, with optional automatic grouping since version 29</td><td>named layers, one per part</td></tr>
+      <tr><th scope="row">Corrections</th><td>adjust the sliders, then edit points by hand</td><td>point at the spot and say what is wrong</td></tr>
+      <tr><th scope="row">Styles</th><td>presets for colour, greyscale, black and white</td><td>twelve drawing styles, switch at any time</td></tr>
+      <tr><th scope="row">Rotation</th><td>separate feature, <a href="https://www.adobe.com/learn/illustrator/web/generate-artwork-angles-with-turntable">Turntable</a>, for finished illustrations</td><td>straight from the photo, <a href="#drehen">experimental</a></td></tr>
+      <tr><th scope="row">Time</th><td>usually seconds</td><td>a few minutes, just under five for this radio</td></tr>
+      <tr><th scope="row">Best for</th><td>logos, scans, flat artwork, whole scenes</td><td>photos of a single object</td></tr>
+      <tr><th scope="row">You need</th><td>Illustrator</td><td>an AI agent with MCP, such as Claude Code</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="fuss">Für ein Logo oder einen Scan nimm weiter den Bildnachzeichner. Er ist schneller und bleibt im Programm. Angaben zu Illustrator nach <a href="https://community.adobe.com/t5/illustrator-discussions/image-trace-2-0-trace-images-with-more-accuracy-and-control/td-p/14914903">Adobes Beschreibung von Image Trace 2.0</a>, Stand Dezember 2026.</p>
+  <p class="fuss">For a logo or a scan, keep using Image Trace. It is faster and stays inside the app. Illustrator details are from <a href="https://community.adobe.com/t5/illustrator-discussions/image-trace-2-0-trace-images-with-more-accuracy-and-control/td-p/14914903">Adobe’s description of Image Trace 2.0</a>, as of December 2026.</p>
 </section>
 
 <section class="abschnitt auch" id="auch">
   <div>
-    <h2>Auch dünne Drähte und altes Eisen</h2>
-    <p>Der Agent beschreibt jedes Objekt neu. Bei der Glühbirne sind Wendel, Haltedrähte und jeder Gewindegang eigene Ebenen. Der Schlüssel besteht aus Bart, Halm, Bund und Griff, und das Loch im Griff ist wirklich offen.</p>
-    <p class="fuss">Je ein Foto. Die Glühbirne hat Claude Opus 5.6 gezeichnet, den Schlüssel Claude Sonnet 5.6.</p>
+    <h2>Thin wires and old iron, too</h2>
+    <p>The agent describes each object from scratch. In the light bulb, the filament, its support wires and every turn of the thread are separate layers. The key is made of bit, shank, collar and bow, and the hole in the bow is a real opening.</p>
+    <p class="fuss">One photo each. Claude Opus 5.6 drew the light bulb, Claude Sonnet 5.6 the key.</p>
   </div>
   <div class="objekte">
     <figure class="tafel schieber">
-      <img src="assets/birne.svg" width="768" height="1276" loading="lazy" alt="Vektorzeichnung einer klaren Glühbirne">
-      <img class="foto" src="assets/birne-foto.webp" width="768" height="1276" loading="lazy" alt="Foto derselben Glühbirne">
+      <img src="assets/birne.svg" width="768" height="1276" loading="lazy" alt="Vector drawing of a clear light bulb">
+      <img class="foto" src="assets/birne-foto.webp" width="768" height="1276" loading="lazy" alt="Photo of the same light bulb">
       <span class="griff" aria-hidden="true"></span>
-      <input type="range" min="0" max="100" value="50" aria-label="Glühbirne: zwischen Foto und Zeichnung schieben">
-      <figcaption><span>Glühbirne, 366 Pfade</span></figcaption>
+      <input type="range" min="0" max="100" value="50" aria-label="Light bulb: slide between photo and drawing">
+      <figcaption><span>Light bulb, 366 paths</span></figcaption>
     </figure>
     <figure class="tafel schieber">
-      <img src="assets/schluessel.svg" width="516" height="1400" loading="lazy" alt="Vektorzeichnung eines alten Bartschlüssels">
-      <img class="foto" src="assets/schluessel-foto.webp" width="516" height="1400" loading="lazy" alt="Foto desselben Schlüssels">
+      <img src="assets/schluessel.svg" width="516" height="1400" loading="lazy" alt="Vector drawing of an old bit key">
+      <img class="foto" src="assets/schluessel-foto.webp" width="516" height="1400" loading="lazy" alt="Photo of the same key">
       <span class="griff" aria-hidden="true"></span>
-      <input type="range" min="0" max="100" value="50" aria-label="Schlüssel: zwischen Foto und Zeichnung schieben">
-      <figcaption><span>Schlüssel, 270 Pfade</span></figcaption>
+      <input type="range" min="0" max="100" value="50" aria-label="Key: slide between photo and drawing">
+      <figcaption><span>Key, 270 paths</span></figcaption>
     </figure>
   </div>
 </section>
 
 <section class="abschnitt" id="ebenen">
   <div class="kopfzeile">
-    <h2>Ebenen, wie du sie selbst anlegen würdest</h2>
-    <p>Blende aus, was du nicht brauchst, zum Beispiel die Skala oder den Zierrat am Knopf. Die Namen stehen im SVG, so wie der Agent sie vergeben hat.</p>
+    <h2>Layers the way you would build them</h2>
+    <p>Hide what you don’t need, such as the dial or the trim on the knob. The names are in the SVG, just as the agent chose them.</p>
   </div>
   <div class="ebenen">
     <div class="tafel" id="ebenenbild"></div>
-    <div class="liste" id="ebenenliste" role="group" aria-label="Ebenen ein- und ausblenden"></div>
+    <div class="liste" id="ebenenliste" role="group" aria-label="Show and hide layers"></div>
   </div>
 </section>
 
 <section class="abschnitt" id="stile">
   <div class="kopfzeile">
-    <h2>Zwölf Stile aus derselben Zeichnung</h2>
-    <p>Der Agent zeichnet einmal. Danach rechnet dein Rechner jeden Stil, ohne neuen Modellaufruf.</p>
+    <h2>Twelve styles from one drawing</h2>
+    <p>The agent draws once. After that your computer renders every style, with no further model call.</p>
   </div>
-  <div class="tafel stilbild"><img id="stilbild" src="assets/stile/line.svg" width="1344" height="864" alt="Radio im Stil Line art"></div>
-  <div class="stilwahl" id="stilwahl" role="group" aria-label="Stil"></div>
+  <div class="tafel stilbild"><img id="stilbild" src="assets/stile/line.svg" width="1344" height="864" alt="Radio in the Line art style"></div>
+  <div class="stilwahl" id="stilwahl" role="group" aria-label="Style"></div>
 </section>
 
 <section class="abschnitt" id="zeigen">
   <div class="kopfzeile">
-    <h2>Zeig auf die Stelle, die nicht stimmt</h2>
-    <p>Kreise sie in der Oberfläche ein und schreib einen Satz dazu. Der Agent ändert dieses Teil, der Rest bleibt, wie er war.</p>
+    <h2>Point at what looks wrong</h2>
+    <p>Circle it in the app and add a sentence. The agent changes that part and leaves the rest as it was.</p>
   </div>
-  <blockquote>„Der Ring ist kein ganzer Kreis: Er ist rechts offen und endet am großen Knopf.“</blockquote>
+  <blockquote>“The ring is not a full circle: it is open on the right and ends at the large knob.”</blockquote>
   <div class="paar">
-    <figure><div class="tafel"><img src="assets/stelle-vorher.webp" width="860" height="540" loading="lazy" alt="Radio, der Skalenring läuft als ganzer Kreis hinter dem Knopf weiter"></div><figcaption><b>Vorher</b></figcaption></figure>
-    <figure><div class="tafel"><img src="assets/stelle-nachher.webp" width="860" height="540" loading="lazy" alt="Radio, der Skalenring endet jetzt rechts am Knopf"></div><figcaption><b>Nachher</b></figcaption></figure>
+    <figure><div class="tafel"><img src="assets/stelle-vorher.webp" width="860" height="540" loading="lazy" alt="Radio with the dial ring running on behind the knob as a full circle"></div><figcaption><b>Before</b></figcaption></figure>
+    <figure><div class="tafel"><img src="assets/stelle-nachher.webp" width="860" height="540" loading="lazy" alt="Radio with the dial ring now ending at the knob on the right"></div><figcaption><b>After</b></figcaption></figure>
   </div>
-  <p class="fuss">Dasselbe Radio aus einem anderen, gröberen Lauf.</p>
+  <p class="fuss">The same radio from a different, rougher run. The request was written in German.</p>
 </section>
 
 <section class="abschnitt probe" id="drehen">
   <div class="drehtext">
-    <p class="schild">Experimentell</p>
-    <h2>Aus einem Foto eine Zeichnung, die sich drehen lässt</h2>
-    <p>Auf Wunsch gibt der Agent den Teilen einen Körper. Jede Ansicht ist wieder ein SVG mit Ebenen. Zieh am Föhn: Es gab nur das eine Foto, das du hier siehst.</p>
-    <p>Was kein Foto zeigt, leitet Shapefinder ab oder der Agent erfindet es. Die Anzeige unter dem Bild sagt, wie viel das gerade ist.</p>
-    <img class="beleg" src="assets/foehn-foto.webp" width="675" height="900" loading="lazy" alt="Das einzige Foto: brauner Föhn von schräg vorn">
+    <p class="schild">Experimental</p>
+    <h2>From one photo, a drawing you can rotate</h2>
+    <p>If you ask, the agent gives the parts a body. Every view is again an SVG with layers. Drag the hairdryer: the photo you see here was the only one.</p>
+    <p>Whatever no photo shows is derived by Shapefinder or invented by the agent. The bar below the picture tells you how much that is right now.</p>
+    <img class="beleg" src="assets/foehn-foto.webp" width="675" height="900" loading="lazy" alt="The only photo: a brown hairdryer seen from the front at an angle">
   </div>
   <figure class="drehfeld">
-    <div class="tafel" id="dreher"><img id="drehbild" src="assets/dreh/h1s000.webp" width="560" height="744" alt="Föhn als Vektorzeichnung, drehbar" draggable="false"></div>
-    <div class="regler"><label>Drehen <input id="seite" type="range" min="0" max="35" value="0"></label><label>Kippen <input id="hoehe" type="range" min="0" max="2" value="1"></label></div>
+    <div class="tafel" id="dreher"><img id="drehbild" src="assets/dreh/h1s000.webp" width="560" height="744" alt="Hairdryer as a rotatable vector drawing" draggable="false"></div>
+    <div class="regler"><label>Rotate <input id="seite" type="range" min="0" max="35" value="0"></label><label>Tilt <input id="hoehe" type="range" min="0" max="2" value="1"></label></div>
     <div class="anteile" aria-live="polite"><div class="balken" aria-hidden="true"><i></i><i></i><i></i></div><p id="anteilwort"></p></div>
   </figure>
   <div class="grenzen">
-    <h3>Was noch nicht verlässlich geht</h3>
-    <p>In unserem Test mit fremden Fotos waren 8 von 14 drehbaren Ergebnissen aus allen 14 geprüften Richtungen brauchbar. Schwach sind Autos, Glas und Gegenstände mit echten Löchern. Zwei bis vier Fotos aus verschiedenen Richtungen lassen weniger zu erfinden. Die Seite hier zeigt vorab gerechnete Bilder, die App rechnet jeden Winkel frisch.</p>
+    <h3>What is not reliable yet</h3>
+    <p>In our test with unfamiliar photos, 8 of 14 rotatable results were usable from all 14 directions we checked. Cars, glass and objects with real holes are weak spots. Two to four photos from different directions leave less to invent. This page shows pre-rendered images; the app computes every angle live.</p>
   </div>
 </section>
 
 <section class="abschnitt" id="einrichten">
   <div class="kopfzeile">
-    <h2>Einrichten</h2>
-    <p>Shapefinder ist ein MCP-Server: ein Werkzeugkasten, den dein KI-Agent auf deinem Rechner startet. Das Modell kommt aus deinem Abo, ein API-Schlüssel ist nicht nötig.</p>
+    <h2>Set up</h2>
+    <p>Shapefinder is an MCP server: a toolbox your AI agent starts on your computer. The model comes from your subscription, so you don’t need an API key.</p>
   </div>
-  <p class="hinweis"><b>Der Quelltext ist noch nicht öffentlich.</b> Die Schritte unten funktionieren, sobald das Repository frei ist.</p>
+  <p class="hinweis"><b>The source code is not public yet.</b> The steps below will work once the repository is open.</p>
   <div class="setup">
     <div>
-      <h3>Das brauchst du</h3>
+      <h3>What you need</h3>
       <ul>
-        <li><a href="https://docs.astral.sh/uv/">uv</a>, lädt auch das passende Python</li>
-        <li><a href="https://nodejs.org/">Node.js</a> 22 oder neuer</li>
-        <li><code>git</code> und <code>make</code>, auf dem Mac über <code>xcode-select --install</code></li>
-        <li>rund 1,5 GB Platz</li>
-        <li>einen Agenten, der MCP kann und Bilder sieht</li>
+        <li><a href="https://docs.astral.sh/uv/">uv</a>, which also fetches the right Python</li>
+        <li><a href="https://nodejs.org/">Node.js</a> 22 or newer</li>
+        <li><code>git</code> and <code>make</code>, on a Mac via <code>xcode-select --install</code></li>
+        <li>about 1.5 GB of disk space</li>
+        <li>an agent that supports MCP and can see images</li>
       </ul>
     </div>
     <div class="schritte">
@@ -174,73 +174,73 @@
       </div>
       <div role="tabpanel" id="p-code" aria-labelledby="r-code">
         <ol>
-          <li>Laden und einrichten. Das dauert je nach Leitung einige Minuten.
+          <li>Download and set up. This takes a few minutes, depending on your connection.
 <pre><code>git clone --depth 1 https://github.com/deniz-schwenk/shapefinder.git
 cd shapefinder
 make mcp</code></pre></li>
-          <li>Claude Code in diesem Ordner starten und den Server einmal bestätigen.
+          <li>Start Claude Code in this folder and approve the server once.
 <pre><code>claude</code></pre></li>
-          <li>Ein Foto nennen.
-<pre><code>Zeichne das Foto ~/Desktop/tasse.jpg mit Shapefinder nach.</code></pre></li>
+          <li>Name a photo.
+<pre><code>Trace the photo ~/Desktop/cup.jpg with Shapefinder.</code></pre></li>
         </ol>
-        <p class="stand">Getestet auf einem Mac mit Apple-Chip.</p>
+        <p class="stand">Tested on a Mac with Apple silicon.</p>
       </div>
       <div role="tabpanel" id="p-codex" aria-labelledby="r-codex" hidden>
         <ol>
-          <li>Laden und einrichten.
+          <li>Download and set up.
 <pre><code>git clone --depth 1 https://github.com/deniz-schwenk/shapefinder.git
 cd shapefinder
 make setup
 npm run build</code></pre></li>
-          <li>In <code>~/.codex/config.toml</code> eintragen, mit deinem Pfad.
+          <li>Add this to <code>~/.codex/config.toml</code>, using your own path.
 <pre><code>[mcp_servers.shapefinder]
-command = "/PFAD/ZU/shapefinder/.deps/venv/bin/python"
+command = "/PATH/TO/shapefinder/.deps/venv/bin/python"
 args = ["-m", "shapefinder.mcpserver"]
-env = { PYTHONPATH = "/PFAD/ZU/shapefinder/src" }
+env = { PYTHONPATH = "/PATH/TO/shapefinder/src" }
 startup_timeout_sec = 30
 tool_timeout_sec = 120</code></pre></li>
         </ol>
-        <p class="stand">Noch nicht getestet.</p>
+        <p class="stand">Not tested yet.</p>
       </div>
       <div role="tabpanel" id="p-desktop" aria-labelledby="r-desktop" hidden>
         <ol>
-          <li>Laden und einrichten.
+          <li>Download and set up.
 <pre><code>git clone --depth 1 https://github.com/deniz-schwenk/shapefinder.git
 cd shapefinder
 make setup
 npm run build</code></pre></li>
-          <li>In <code>claude_desktop_config.json</code> eintragen, mit deinem Pfad, und Claude Desktop neu starten.
+          <li>Add this to <code>claude_desktop_config.json</code>, using your own path, then restart Claude Desktop.
 <pre><code>{
   "mcpServers": {
     "shapefinder": {
-      "command": "/PFAD/ZU/shapefinder/.deps/venv/bin/python",
+      "command": "/PATH/TO/shapefinder/.deps/venv/bin/python",
       "args": ["-m", "shapefinder.mcpserver"],
-      "env": { "PYTHONPATH": "/PFAD/ZU/shapefinder/src" }
+      "env": { "PYTHONPATH": "/PATH/TO/shapefinder/src" }
     }
   }
 }</code></pre></li>
         </ol>
-        <p class="stand">Noch nicht getestet.</p>
+        <p class="stand">Not tested yet.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="abschnitt" id="verlass">
-  <div class="kopfzeile"><h2>Gut zu wissen</h2></div>
+  <div class="kopfzeile"><h2>Good to know</h2></div>
   <dl class="wissen">
-    <div><dt>Deine Fotos</dt><dd>Shapefinder rechnet auf deinem Rechner und schickt selbst nichts ins Netz. Dein Agent sieht das Foto aber, und damit auch der Anbieter seines Modells.</dd></div>
-    <div><dt>Marken</dt><dd>Logos und Herstellerschriftzüge zeichnet Shapefinder nicht nach. Die Stelle bleibt leer.</dd></div>
-    <div><dt>Jeder Lauf ist anders</dt><dd>Ein KI-Modell beschreibt die Teile, und das fällt nicht jedes Mal gleich gut aus. Sieh dir das Ergebnis an, bevor du es verwendest.</dd></div>
-    <div><dt>Lizenz</dt><dd>Der Code steht unter MIT, du darfst ihn auch kommerziell nutzen. Für deine Fotos gelten weiter deren Rechte.</dd></div>
+    <div><dt>Your photos</dt><dd>Shapefinder runs on your computer and sends nothing out itself. Your agent does see the photo, though, and so does the provider of its model.</dd></div>
+    <div><dt>Brands</dt><dd>Shapefinder does not trace logos or makers’ lettering. That spot stays blank.</dd></div>
+    <div><dt>Every run is different</dt><dd>An AI model describes the parts, and it doesn’t do that equally well every time. Check the result before you use it.</dd></div>
+    <div><dt>Licence</dt><dd>The code is under MIT, so commercial use is fine. The rights to your photos stay as they are.</dd></div>
   </dl>
 </section>
 </main>
 
 <footer>
-  <p><b>Shapefinder</b>, MIT-Lizenz.</p>
-  <p>Fotos: <a href="https://commons.wikimedia.org/wiki/File:Toshiba_Vacuum_tube_Radio.jpg">Röhrenradio</a> von Masaki Ikeda und <a href="https://commons.wikimedia.org/wiki/File:Hairdryer_20101109.jpg">Föhn</a> von Batholith, beide gemeinfrei. <a href="https://commons.wikimedia.org/wiki/File:Gluehlampe_01_KMJ.jpg">Glühbirne</a> von KMJ, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Bit_Key_by_Russell_%26_Erwin_Mfg.jpg">Schlüssel</a> von Skintigh, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, zugeschnitten und gedreht. Alle über Wikimedia Commons. Die Zeichnungen von Glühbirne und Schlüssel stehen unter derselben Lizenz wie ihr Foto. Schrift: Figtree, <a href="assets/figtree-LICENSE.txt">SIL Open Font License</a>.</p>
-  <p>Unabhängiges Projekt, nicht mit Adobe oder Anthropic verbunden. Adobe und Illustrator sind Marken von Adobe, Claude ist eine Marke von Anthropic.</p>
+  <p><b>Shapefinder</b>, MIT licence.</p>
+  <p>Photos: <a href="https://commons.wikimedia.org/wiki/File:Toshiba_Vacuum_tube_Radio.jpg">Valve radio</a> by Masaki Ikeda and <a href="https://commons.wikimedia.org/wiki/File:Hairdryer_20101109.jpg">hairdryer</a> by Batholith, both public domain. <a href="https://commons.wikimedia.org/wiki/File:Gluehlampe_01_KMJ.jpg">Light bulb</a> by KMJ, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Bit_Key_by_Russell_%26_Erwin_Mfg.jpg">Key</a> by Skintigh, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped and rotated. All via Wikimedia Commons. The drawings of the light bulb and the key are under the same licence as their photo. Typeface: Figtree, <a href="assets/figtree-LICENSE.txt">SIL Open Font License</a>.</p>
+  <p>Independent project, not affiliated with Adobe or Anthropic. Adobe and Illustrator are trademarks of Adobe, Claude is a trademark of Anthropic.</p>
 </footer>
 <script src="assets/radio.js"></script>
 <script src="seite.js"></script>

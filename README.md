@@ -1,6 +1,6 @@
 # Shapefinder, Vorstellungsseite
 
-Statische Seite ohne Bauschritt: <https://deniz-schwenk.github.io/shapefinder-website/> (Deutsch), <https://deniz-schwenk.github.io/shapefinder-website/en.html> (English)
+Statische Seite ohne Bauschritt: <https://deniz-schwenk.github.io/shapefinder-website/> (English), <https://deniz-schwenk.github.io/shapefinder-website/de.html> (Deutsch)
 
 Der Code der Seite steht unter MIT (`LICENSE`), die Schrift Figtree unter der SIL Open Font License (`assets/figtree-LICENSE.txt`). Die Bilder stehen nicht unter MIT:
 
