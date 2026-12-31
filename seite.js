@@ -1,16 +1,16 @@
 // Vorstellungsseite: Schieber, gemeinsame Auswahl in zwei Zeichnungen, Ebenen, Stile, Drehen, Kopieren. Ohne Abhängigkeiten, läuft auch direkt aus dem Ordner.
 "use strict";
+const EN = document.documentElement.lang === "en", T = (de, en) => (EN ? en : de);
 const e = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg", LABEL = "inkscape:label";
 const setze = (id, text) => { e(id).innerHTML = text; const s = e(id).querySelector("svg"); s.removeAttribute("width"); s.removeAttribute("height"); return s; };
 
 // Foto und Zeichnung
-const sch = e("schieber"), sr = sch.querySelector("input");
-sr.addEventListener("input", () => sch.style.setProperty("--x", sr.value + "%"));
+for (const s of document.querySelectorAll(".schieber")) { const r = s.querySelector("input"); r.addEventListener("input", () => s.style.setProperty("--x", r.value + "%")); }
 
 // Zweimal dieselbe Zeichnung im Dokument: Klassen und Kennungen der zweiten bekommen einen Vorsatz
 const eigen = (s, v) => s.replace(/ id="/g, ` id="${v}`).replace(/url\(#/g, `url(#${v}`).replace(/href="#/g, `href="#${v}`);
 const teileBild = setze("teile", eigen(SF.radio, "t-")), ebenenBild = setze("ebenenbild", eigen(SF.radio, "e-")), flach = setze("klassisch", SF.klassisch);
-for (const [s, wort] of [[teileBild, "Zeichnung von Shapefinder"], [ebenenBild, "Zeichnung mit schaltbaren Ebenen"], [flach, "Einfaches Farbtracing"]]) { s.setAttribute("role", "img"); s.setAttribute("aria-label", wort); s.querySelector("title")?.remove(); }
+for (const [s, wort] of [[teileBild, T("Zeichnung von Shapefinder", "Shapefinder drawing")], [ebenenBild, T("Zeichnung mit schaltbaren Ebenen", "Drawing with layers you can toggle")], [flach, T("Einfaches Farbtracing", "Simple colour tracing")]]) { s.setAttribute("role", "img"); s.setAttribute("aria-label", wort); s.querySelector("title")?.remove(); }
 
 // Auswahl: Ein heller Schleier dämpft die Zeichnung, darüber liegt das getroffene Stück
 const pfade = [...flach.querySelectorAll("path")];
@@ -26,7 +26,7 @@ function auswahl(svg, was, wort) {
   };
 }
 const teilVon = (z) => { let g = z.closest("g"); while (g && g.parentNode !== teileBild && g.parentNode.parentNode !== teileBild) g = g.parentNode; return g; };
-const waehleK = auswahl(flach, (z) => z.closest("path"), (p) => { e("wort-k").textContent = `Pfad ${pfade.indexOf(p) + 1}`; });
+const waehleK = auswahl(flach, (z) => z.closest("path"), (p) => { e("wort-k").textContent = `${T("Pfad", "Path")} ${pfade.indexOf(p) + 1}`; });
 const waehleT = auswahl(teileBild, teilVon, (g) => { e("wort-t").textContent = g.getAttribute(LABEL); });
 /** u, v: Stelle in der Zeichnung von 0 bis 1 */
 function beide(u, v) {
@@ -49,7 +49,7 @@ for (const g of ebenenBild.children) { const n = g.tagName === "g" && g.getAttri
 const STILE = { tonal: "Tonal", flat: "Flat colour", line: "Line art", monochrome: "Monochrome", technical: "Technical drawing", icon: "Icon", blueprint: "Blueprint", duotone: "Duotone", poster: "Poster", halftone: "Halftone", engraving: "Engraving", sticker: "Sticker" };
 for (const [art, name] of Object.entries(STILE)) {
   const k = document.createElement("button"); k.type = "button"; k.textContent = name; k.setAttribute("aria-pressed", art === "line");
-  k.addEventListener("click", () => { for (const x of e("stilwahl").children) x.setAttribute("aria-pressed", x === k); e("stilbild").src = `assets/stile/${art}.svg`; e("stilbild").alt = `Radio im Stil ${name}`; });
+  k.addEventListener("click", () => { for (const x of e("stilwahl").children) x.setAttribute("aria-pressed", x === k); e("stilbild").src = `assets/stile/${art}.svg`; e("stilbild").alt = T(`Radio im Stil ${name}`, `Radio in the ${name} style`); });
   e("stilwahl").append(k);
 }
 
@@ -58,7 +58,7 @@ let seite = 0, hoehe = 1; const bild = (h, s) => `assets/dreh/h${h}s${String(s *
 function zeige() {
   e("drehbild").src = bild(hoehe, seite); e("seite").value = seite; e("hoehe").value = hoehe;
   const [foto, ab, frei] = SF.anteile[hoehe][seite]; [foto, ab, frei].forEach((v, i) => { document.querySelectorAll(".balken i")[i].style.width = v + "%"; });
-  e("anteilwort").textContent = `${foto} % der sichtbaren Fläche stammen aus dem Foto, ${ab} % sind abgeleitet, ${frei} % erfunden.`;
+  e("anteilwort").textContent = T(`${foto} % der sichtbaren Fläche stammen aus dem Foto, ${ab} % sind abgeleitet, ${frei} % erfunden.`, `${foto}% of the visible area comes from the photo, ${ab}% is derived, ${frei}% is invented.`);
 }
 const geladen = [];
 new IntersectionObserver((x, o) => { if (x[0].isIntersecting) { o.disconnect(); for (const h of [1, 0, 2]) for (let s = 0; s < 36; s++) { const i = new Image(); i.src = bild(h, s); geladen.push(i); } } }, { rootMargin: "600px" }).observe(e("dreher"));
@@ -79,9 +79,9 @@ const reiter = [...document.querySelectorAll("[role=tab]")];
 const oeffne = (r) => { for (const x of reiter) { const an = x === r; x.setAttribute("aria-selected", an); x.tabIndex = an ? 0 : -1; e(x.getAttribute("aria-controls")).hidden = !an; } };
 reiter.forEach((r, i) => { r.addEventListener("click", () => oeffne(r)); r.addEventListener("keydown", (ev) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (d) { const z = reiter[(i + d + reiter.length) % reiter.length]; oeffne(z); z.focus(); } }); });
 for (const p of document.querySelectorAll("pre")) {
-  const h = document.createElement("div"), k = document.createElement("button"); h.className = "kopie"; k.type = "button"; k.textContent = "Kopieren"; p.replaceWith(h); h.append(p, k);
+  const h = document.createElement("div"), k = document.createElement("button"); h.className = "kopie"; k.type = "button"; k.textContent = T("Kopieren", "Copy"); p.replaceWith(h); h.append(p, k);
   k.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(p.textContent.trim()); k.textContent = "Kopiert"; } catch { getSelection().selectAllChildren(p); k.textContent = "Markiert"; }
-    setTimeout(() => { k.textContent = "Kopieren"; }, 1600);
+    try { await navigator.clipboard.writeText(p.textContent.trim()); k.textContent = T("Kopiert", "Copied"); } catch { getSelection().selectAllChildren(p); k.textContent = T("Markiert", "Selected"); }
+    setTimeout(() => { k.textContent = T("Kopieren", "Copy"); }, 1600);
   });
 }

@@ -38,15 +38,15 @@ code { font: .92em/1.5 ui-monospace, Menlo, Consolas, monospace; }
 figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding-top: 10px; font-size: 16px; color: var(--leise); }
 figcaption b { color: var(--tinte); font-weight: 700; }
 
-.schieber { --x: 50%; }
+.schieber { --x: 50%; --fuss: 36px; }
 .schieber .foto { position: absolute; top: 0; left: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
 .schieber .griff { position: absolute; top: 0; left: var(--x); width: 3px; margin-left: -1.5px; aspect-ratio: 3 / 9999; max-height: 100%; background: var(--wahl); pointer-events: none; }
-.schieber .griff { height: calc(100% - 36px); aspect-ratio: auto; }
+.schieber .griff { height: calc(100% - var(--fuss)); aspect-ratio: auto; }
 .schieber .griff::before, .schieber .griff::after { content: ""; position: absolute; left: 50%; width: 15px; height: 15px; margin-left: -10.5px; background: #fff; border: 3px solid var(--wahl); }
 .schieber .griff::before { top: 0; } .schieber .griff::after { bottom: 0; }
-.schieber input { position: absolute; inset: 0 0 36px; width: 100%; height: calc(100% - 36px); margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.schieber input { position: absolute; inset: 0 0 var(--fuss); width: 100%; height: calc(100% - var(--fuss)); margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .schieber:has(input:focus-visible) { outline: 3px solid var(--wahl); outline-offset: 3px; }
-.schieber figcaption { height: 36px; padding: 6px 0 0; background: var(--tisch); flex-wrap: nowrap; }
+.schieber figcaption { height: var(--fuss); padding: 6px 0 0; background: var(--tisch); flex-wrap: nowrap; }
 
 .kopfzeile { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px clamp(28px, 5vw, 88px); align-items: end; margin-bottom: clamp(26px, 3.4vw, 48px); }
 .kopfzeile p { max-width: 58ch; }
@@ -63,6 +63,10 @@ tbody tr { border-top: 1px solid #dde2e2; }
 tbody th { width: 21%; color: var(--leise); }
 tbody td { width: 39.5%; }
 td:last-child, thead th:last-child { background: #e9edfd; }
+
+.auch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px clamp(28px, 5vw, 88px); align-items: end; }
+.auch h2 + p { margin-top: 22px; max-width: 52ch; }
+.objekte { display: grid; grid-template-columns: 60.19fr 36.88fr; gap: clamp(10px, 2vw, 32px); }
 
 .ebenen { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: stretch; gap: clamp(12px, 2vw, 32px); }
 .liste { background: #f3f5f5; padding: 8px 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
@@ -116,13 +120,14 @@ footer p { max-width: 90ch; } footer p + p { margin-top: 12px; }
 
 @media (max-width: 860px) {
   body { font-size: 17px; }
-  .heldtext, .kopfzeile, .ebenen, .probe, .setup, .wissen { grid-template-columns: minmax(0, 1fr); }
+  .heldtext, .kopfzeile, .auch, .ebenen, .probe, .setup, .wissen { grid-template-columns: minmax(0, 1fr); }
   table, tbody { display: block; min-width: 0; } thead { display: block; }
   tr { display: grid; grid-template-columns: 1fr 1fr; } thead td { display: none; }
   th, td { width: auto !important; padding: 10px 14px; font-size: 16px; hyphens: auto; }
   tbody th { grid-column: 1 / -1; padding-bottom: 0; }
   .grenzen { display: block; } .grenzen h3 { margin-bottom: 8px; }
-  .kopf nav a:not(:last-child) { display: none; }
+  .kopf nav a:not(.immer) { display: none; }
+  .objekte .schieber { --fuss: 48px; } .objekte figcaption { font-size: 15px; line-height: 1.3; }
   .liste { display: grid; grid-template-columns: 1fr 1fr; }
   .liste button { min-height: 44px; font-size: 15px; padding: 5px 10px; }
   #vergleich .paar figcaption span { font-size: 14px; line-height: 1.35; }
