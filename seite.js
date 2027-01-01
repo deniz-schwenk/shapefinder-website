@@ -46,7 +46,7 @@ for (const g of ebenenBild.children) { const n = g.tagName === "g" && g.getAttri
 });
 
 // Stile
-const STILE = { tonal: "Tonal", flat: "Flat colour", line: "Line art", monochrome: "Monochrome", technical: "Technical drawing", icon: "Icon", blueprint: "Blueprint", duotone: "Duotone", poster: "Poster", halftone: "Halftone", engraving: "Engraving", sticker: "Sticker" };
+const STILE = { tonal: "Tonal", flat: "Flat colour", clean: "Clean vector", line: "Line art", monochrome: "Monochrome", technical: "Technical drawing", icon: "Icon", blueprint: "Blueprint", duotone: "Duotone", poster: "Poster", halftone: "Halftone", engraving: "Engraving", sticker: "Sticker" };
 for (const [art, name] of Object.entries(STILE)) {
   const k = document.createElement("button"); k.type = "button"; k.textContent = name; k.setAttribute("aria-pressed", art === "line");
   k.addEventListener("click", () => { for (const x of e("stilwahl").children) x.setAttribute("aria-pressed", x === k); e("stilbild").src = `assets/stile/${art}.svg`; e("stilbild").alt = T(`Radio im Stil ${name}`, `Radio in the ${name} style`); });
