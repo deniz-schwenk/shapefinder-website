@@ -2,7 +2,9 @@
 
 Statische Seite ohne Bauschritt: <https://deniz-schwenk.github.io/shapefinder-website/> (English), <https://deniz-schwenk.github.io/shapefinder-website/de.html> (Deutsch)
 
-Der Code der Seite steht unter MIT (`LICENSE`), die Schrift Figtree unter der SIL Open Font License (`assets/figtree-LICENSE.txt`). Die Bilder stehen nicht unter MIT:
+Der Quelltext von Shapefinder liegt in [shapefinder-mcp](https://github.com/deniz-schwenk/shapefinder-mcp).
+
+Der Code der Seite steht wie Shapefinder unter PolyForm Noncommercial 1.0.0 (`LICENSE`, `NOTICE`), die Schrift Figtree unter der SIL Open Font License (`assets/figtree-LICENSE.txt`). Die Fotos fallen nicht darunter:
 
 - [Röhrenradio](https://commons.wikimedia.org/wiki/File:Toshiba_Vacuum_tube_Radio.jpg) von Masaki Ikeda, gemeinfrei, Herstellerschriftzug übermalt
 - [Föhn](https://commons.wikimedia.org/wiki/File:Hairdryer_20101109.jpg) von Batholith, gemeinfrei

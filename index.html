@@ -145,7 +145,7 @@
     <h2>Set up</h2>
     <p>Shapefinder is an image tracing tool that runs as an MCP server: a toolbox your AI agent starts on your computer. The model comes from your subscription, so you don’t need an API key.</p>
   </div>
-  <p class="hinweis"><b>The source code is not public yet.</b> The steps below will work once the repository is open.</p>
+  <p class="hinweis"><b>Free for noncommercial use.</b> The source code is on <a href="https://github.com/deniz-schwenk/shapefinder-mcp">GitHub</a>. Commercial use, client work included, <a href="#verlass">needs a licence</a>.</p>
   <div class="setup">
     <div>
       <h3>What you need</h3>
@@ -167,11 +167,11 @@
       <div role="tabpanel" id="p-agent" aria-labelledby="r-agent">
         <ol>
           <li>Open Claude Code, for example in the Claude desktop app: the Code tab, running on your computer. Paste this text.
-<pre class="auftrag"><code>Install Shapefinder for me. It is an MCP server: https://github.com/deniz-schwenk/shapefinder
+<pre class="auftrag"><code>Install Shapefinder for me. It is an MCP server: https://github.com/deniz-schwenk/shapefinder-mcp
 1. Check for git, make, uv and Node.js 22 or newer. Tell me what is missing and install it once I agree.
 2. Clone the repository with --depth 1 into ~/shapefinder.
 3. In that folder, run: make mcp SCOPE=user
-   If you are not Claude Code, follow docs/phase6/einrichten.md for your app instead.
+   If you are not Claude Code, follow docs/setup.md for your app instead.
 4. Check with "claude mcp list" that shapefinder is connected.
 Then tell me briefly what you installed and what I need to do next.</code></pre></li>
           <li>The agent does the rest and asks before it runs commands. It takes a few minutes. On a Mac, a system window may ask to install Apple’s command line tools.</li>
@@ -183,8 +183,8 @@ Then tell me briefly what you installed and what I need to do next.</code></pre>
       <div role="tabpanel" id="p-code" aria-labelledby="r-code" hidden>
         <ol>
           <li>Download and set up. This takes a few minutes, depending on your connection.
-<pre><code>git clone --depth 1 https://github.com/deniz-schwenk/shapefinder.git
-cd shapefinder
+<pre><code>git clone --depth 1 https://github.com/deniz-schwenk/shapefinder-mcp.git
+cd shapefinder-mcp
 make mcp</code></pre></li>
           <li>Start Claude Code in this folder and approve the server once.
 <pre><code>claude</code></pre></li>
@@ -196,8 +196,8 @@ make mcp</code></pre></li>
       <div role="tabpanel" id="p-codex" aria-labelledby="r-codex" hidden>
         <ol>
           <li>Download and set up.
-<pre><code>git clone --depth 1 https://github.com/deniz-schwenk/shapefinder.git
-cd shapefinder
+<pre><code>git clone --depth 1 https://github.com/deniz-schwenk/shapefinder-mcp.git
+cd shapefinder-mcp
 make setup
 npm run build</code></pre></li>
           <li>Add this to <code>~/.codex/config.toml</code>, using your own path.
@@ -213,8 +213,8 @@ tool_timeout_sec = 120</code></pre></li>
       <div role="tabpanel" id="p-desktop" aria-labelledby="r-desktop" hidden>
         <ol>
           <li>Download and set up.
-<pre><code>git clone --depth 1 https://github.com/deniz-schwenk/shapefinder.git
-cd shapefinder
+<pre><code>git clone --depth 1 https://github.com/deniz-schwenk/shapefinder-mcp.git
+cd shapefinder-mcp
 make setup
 npm run build</code></pre></li>
           <li>Add this to <code>claude_desktop_config.json</code>, using your own path, then restart Claude Desktop.
@@ -240,13 +240,13 @@ npm run build</code></pre></li>
     <div><dt>Your photos</dt><dd>Shapefinder runs on your computer and sends nothing out itself. Your agent does see the photo, though, and so does the provider of its model.</dd></div>
     <div><dt>Logos</dt><dd>Shapefinder traces logos and lettering like every other part, each as a layer of its own. To leave one out, tell the agent. The rights to a brand stay with its owner.</dd></div>
     <div><dt>Every run is different</dt><dd>An AI model describes the parts, and it doesn’t do that equally well every time. Check the result before you use it.</dd></div>
-    <div><dt>Licence</dt><dd>The code is under MIT, so commercial use is fine. The rights to your photos stay as they are.</dd></div>
+    <div><dt>Licence</dt><dd>Shapefinder is source-available under <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial 1.0.0</a>. Private use, research and teaching are free. Commercial use, client work included, needs a licence from Deniz Schwenk: <a href="https://github.com/deniz-schwenk/shapefinder-mcp/issues">ask on GitHub</a>. The rights to your photos stay as they are.</dd></div>
   </dl>
 </section>
 </main>
 
 <footer>
-  <p><b>Shapefinder</b>, MIT licence.</p>
+  <p><b>Shapefinder</b>, source-available, free for noncommercial use. <a href="https://github.com/deniz-schwenk/shapefinder-mcp">Source code on GitHub</a></p>
   <p>Photos: <a href="https://commons.wikimedia.org/wiki/File:Toshiba_Vacuum_tube_Radio.jpg">Valve radio</a> by Masaki Ikeda, <a href="https://commons.wikimedia.org/wiki/File:Hairdryer_20101109.jpg">hairdryer</a> by Batholith and <a href="https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Pro-Controller-FL.jpg">controller</a> by Evan-Amos, all public domain. All via Wikimedia Commons. Typeface: Figtree, <a href="assets/figtree-LICENSE.txt">SIL Open Font License</a>.</p>
   <p>Independent project, not affiliated with Adobe or Anthropic. Adobe and Illustrator are trademarks of Adobe, Claude is a trademark of Anthropic.</p>
 </footer>
