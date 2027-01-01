@@ -29,18 +29,18 @@
   <div class="heldtext">
     <h1>The image tracing tool that knows the parts</h1>
     <div>
-      <p>Shapefinder does image tracing with your AI agent. Give it a photo and you get back an SVG in which the dial knob is called “Main knob” and sits on its own layer.</p>
+      <p>Shapefinder does image tracing with your AI agent. Give it a photo and you get back an SVG in which the screen is called “Screen” and sits on its own layer.</p>
       <p class="knoepfe"><a class="knopf voll" href="#einrichten">Set up</a> <a class="knopf" href="#vergleich">See the difference</a></p>
     </div>
   </div>
   <figure class="tafel schieber">
-    <img src="assets/stile/tonal.svg" width="1344" height="864" alt="Vector drawing of a valve radio with a wooden cabinet">
-    <img class="foto" src="assets/radio-foto.webp" width="1344" height="864" alt="Photo of the same valve radio">
+    <img src="assets/stile/tonal.svg" width="1136" height="1328" alt="Vector drawing of a beige retro computer with a smiling face on its screen">
+    <img class="foto" src="assets/computer-foto.webp" width="1136" height="1328" alt="Photo of the same retro computer">
     <span class="griff" aria-hidden="true"></span>
     <input type="range" min="0" max="100" value="50" aria-label="Slide between photo and drawing">
-    <figcaption><span>Photo</span><span>SVG, 747 paths in 12 named groups</span></figcaption>
+    <figcaption><span>Photo</span><span>SVG, 321 paths in 8 named groups</span></figcaption>
   </figure>
-  <p class="fuss">One photo, drawn by Claude Opus 5.6 using Shapefinder, with no manual touch-ups. The maker’s lettering has been painted out of the photo.</p>
+  <p class="fuss">One photo, drawn by Claude Opus 5.6 using Shapefinder, with no manual touch-ups. The photo was cropped to the computer first.</p>
 </section>
 
 <section class="abschnitt" id="vergleich">
@@ -49,8 +49,8 @@
     <p>Classic image tracing follows the colours in the image. The result resembles the photo, but no path knows what it belongs to. Move over either drawing and the same spot is selected in both.</p>
   </div>
   <div class="paar">
-    <figure><div class="tafel" id="klassisch"></div><figcaption><b id="wort-k">Path</b><span>Simple image tracing by colour, 1145 paths</span></figcaption></figure>
-    <figure><div class="tafel" id="teile"></div><figcaption><b id="wort-t">Main knob</b><span>Shapefinder, 747 paths, each inside a part</span></figcaption></figure>
+    <figure><div class="tafel" id="klassisch"></div><figcaption><b id="wort-k">Path</b><span>Simple image tracing by colour, 994 paths</span></figcaption></figure>
+    <figure><div class="tafel" id="teile"></div><figcaption><b id="wort-t">Screen</b><span>Shapefinder, 321 paths, each inside a part</span></figcaption></figure>
   </div>
   <p class="fuss">On the left is an example computed for this page: 16 colours, one path per connected patch. It is not Illustrator output, and it is weaker than Illustrator’s Image Trace.</p>
 
@@ -64,7 +64,7 @@
       <tr><th scope="row">Corrections</th><td>adjust the sliders, then edit points by hand</td><td>point at the spot and say what is wrong</td></tr>
       <tr><th scope="row">Styles</th><td>presets for colour, greyscale, black and white</td><td>fourteen drawing styles, switch at any time</td></tr>
       <tr><th scope="row">Rotation</th><td>separate feature, <a href="https://www.adobe.com/learn/illustrator/web/generate-artwork-angles-with-turntable">Turntable</a>, for finished illustrations</td><td>straight from the photo, <a href="#drehen">experimental</a></td></tr>
-      <tr><th scope="row">Time</th><td>usually seconds</td><td>a few minutes, just under five for this radio</td></tr>
+      <tr><th scope="row">Time</th><td>usually seconds</td><td>a few minutes, about five for this computer</td></tr>
       <tr><th scope="row">Best for</th><td>scans, flat artwork, whole scenes</td><td>photos of a single object, with its logos and lettering</td></tr>
       <tr><th scope="row">You need</th><td>Illustrator</td><td>an AI agent with MCP, such as Claude Code</td></tr>
     </tbody>
@@ -91,7 +91,7 @@
 <section class="abschnitt" id="ebenen">
   <div class="kopfzeile">
     <h2>Layers the way you would build them</h2>
-    <p>Hide what you don’t need, such as the dial or the trim on the knob. The names are in the SVG, just as the agent chose them.</p>
+    <p>Hide what you don’t need, such as the smiley or the vents. The names are in the SVG, just as the agent chose them.</p>
   </div>
   <div class="ebenen">
     <div class="tafel" id="ebenenbild"></div>
@@ -104,7 +104,7 @@
     <h2>Fourteen styles from one drawing</h2>
     <p>The agent draws once. After that your computer renders every style, with no further model call.</p>
   </div>
-  <div class="tafel stilbild"><img id="stilbild" src="assets/stile/line.svg" width="1344" height="864" alt="Radio in the Line art style"></div>
+  <div class="tafel stilbild"><img id="stilbild" src="assets/stile/line.svg" width="1136" height="1328" alt="Retro computer in the Line art style"></div>
   <div class="stilwahl" id="stilwahl" role="group" aria-label="Style"></div>
 </section>
 
@@ -118,7 +118,7 @@
     <figure><div class="tafel"><img src="assets/stelle-vorher.webp" width="860" height="540" loading="lazy" alt="Radio with the dial ring running on behind the knob as a full circle"></div><figcaption><b>Before</b></figcaption></figure>
     <figure><div class="tafel"><img src="assets/stelle-nachher.webp" width="860" height="540" loading="lazy" alt="Radio with the dial ring now ending at the knob on the right"></div><figcaption><b>After</b></figcaption></figure>
   </div>
-  <p class="fuss">The same radio from a different, rougher run. The request was written in German.</p>
+  <p class="fuss">A valve radio from an earlier, rougher run. The request was written in German.</p>
 </section>
 
 <section class="abschnitt probe" id="drehen">
@@ -247,10 +247,10 @@ npm run build</code></pre></li>
 
 <footer>
   <p><b>Shapefinder</b>, source-available, free for noncommercial use. <a href="https://github.com/deniz-schwenk/shapefinder-mcp">Source code on GitHub</a>. <a href="https://deniz-schwenk.github.io/portfolio/">Commercial licence and contact</a></p>
-  <p>Photos: <a href="https://commons.wikimedia.org/wiki/File:Toshiba_Vacuum_tube_Radio.jpg">Valve radio</a> by Masaki Ikeda, <a href="https://commons.wikimedia.org/wiki/File:Hairdryer_20101109.jpg">hairdryer</a> by Batholith and <a href="https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Pro-Controller-FL.jpg">controller</a> by Evan-Amos, all public domain. All via Wikimedia Commons. Typeface: Figtree, <a href="assets/figtree-LICENSE.txt">SIL Open Font License</a>.</p>
-  <p>Independent project, not affiliated with Adobe or Anthropic. Adobe and Illustrator are trademarks of Adobe, Claude is a trademark of Anthropic.</p>
+  <p>Photos: retro computer by Petri R on <a href="https://unsplash.com/photos/SgeRfp8xdfo">Unsplash</a>. <a href="https://commons.wikimedia.org/wiki/File:Toshiba_Vacuum_tube_Radio.jpg">Valve radio</a> by Masaki Ikeda, <a href="https://commons.wikimedia.org/wiki/File:Hairdryer_20101109.jpg">hairdryer</a> by Batholith and <a href="https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Pro-Controller-FL.jpg">controller</a> by Evan-Amos, all public domain, via Wikimedia Commons. Typeface: Figtree, <a href="assets/figtree-LICENSE.txt">SIL Open Font License</a>.</p>
+  <p>Independent project, not affiliated with Adobe, Apple or Anthropic. Adobe and Illustrator are trademarks of Adobe, Apple and Macintosh are trademarks of Apple, Claude is a trademark of Anthropic.</p>
 </footer>
-<script src="assets/radio.js"></script>
+<script src="assets/motiv.js"></script>
 <script src="seite.js"></script>
 </body>
 </html>

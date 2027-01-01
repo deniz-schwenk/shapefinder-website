@@ -25,7 +25,12 @@ code { font: .92em/1.5 ui-monospace, Menlo, Consolas, monospace; }
 .held, .abschnitt { padding: 0 var(--rand); }
 .held { padding-top: clamp(24px, 4vw, 60px); }
 .abschnitt { padding-top: clamp(88px, 12vw, 176px); }
-.heldtext { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 88px); align-items: end; margin-bottom: clamp(28px, 4vw, 56px); }
+/* Das Motiv ist hochkant: Es steht neben dem Text, seine Höhe richtet sich nach dem Fenster */
+.held { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 clamp(28px, 5vw, 88px); align-items: center; }
+.held .schieber { width: 100%; max-width: 68vh; justify-self: end; }
+.held .fuss { grid-column: 1 / -1; }
+.heldtext { display: grid; gap: clamp(24px, 3vw, 44px); }
+.heldtext p { max-width: 46ch; }
 .heldtext p { font-size: 20px; line-height: 1.45; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .knopf { font-size: 17px; font-weight: 650; text-decoration: none; padding: 12px 20px; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--tinte); }
@@ -76,6 +81,7 @@ td:last-child, thead th:last-child { background: #e9edfd; }
 .liste button[aria-pressed=false]::before { background: #f3f5f5; }
 .aus { display: none; }
 
+#ebenenbild svg { height: min(76vh, 760px); }
 .stilbild img { aspect-ratio: 1344 / 864; object-fit: contain; }
 .stilwahl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .stilwahl button, .reiter button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 6px; background: #e6eaea; font: 600 16px/1.2 Figtree, sans-serif; color: var(--tinte); cursor: pointer; }
@@ -119,7 +125,8 @@ footer p { max-width: 90ch; } footer p + p { margin-top: 12px; }
 
 @media (max-width: 860px) {
   body { font-size: 17px; }
-  .heldtext, .kopfzeile, .auch, .ebenen, .probe, .setup, .wissen { grid-template-columns: minmax(0, 1fr); }
+  .held .schieber { max-width: none; margin-top: 28px; }
+  .held, .kopfzeile, .auch, .ebenen, .probe, .setup, .wissen { grid-template-columns: minmax(0, 1fr); }
   table, tbody { display: block; min-width: 0; } thead { display: block; }
   tr { display: grid; grid-template-columns: 1fr 1fr; } thead td { display: none; }
   th, td { width: auto !important; padding: 10px 14px; font-size: 16px; hyphens: auto; }

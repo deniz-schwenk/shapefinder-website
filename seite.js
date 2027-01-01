@@ -9,7 +9,7 @@ for (const s of document.querySelectorAll(".schieber")) { const r = s.querySelec
 
 // Zweimal dieselbe Zeichnung im Dokument: Klassen und Kennungen der zweiten bekommen einen Vorsatz
 const eigen = (s, v) => s.replace(/ id="/g, ` id="${v}`).replace(/url\(#/g, `url(#${v}`).replace(/href="#/g, `href="#${v}`);
-const teileBild = setze("teile", eigen(SF.radio, "t-")), ebenenBild = setze("ebenenbild", eigen(SF.radio, "e-")), flach = setze("klassisch", SF.klassisch);
+const teileBild = setze("teile", eigen(SF.motiv, "t-")), ebenenBild = setze("ebenenbild", eigen(SF.motiv, "e-")), flach = setze("klassisch", SF.klassisch);
 for (const [s, wort] of [[teileBild, T("Zeichnung von Shapefinder", "Shapefinder drawing")], [ebenenBild, T("Zeichnung mit schaltbaren Ebenen", "Drawing with layers you can toggle")], [flach, T("Einfaches Farbtracing", "Simple colour tracing")]]) { s.setAttribute("role", "img"); s.setAttribute("aria-label", wort); s.querySelector("title")?.remove(); }
 
 // Auswahl: Ein heller Schleier dämpft die Zeichnung, darüber liegt das getroffene Stück
@@ -33,8 +33,8 @@ function beide(u, v) {
   for (const [svg, w] of [[flach, waehleK], [teileBild, waehleT]]) { const r = svg.getBoundingClientRect(); w(document.elementFromPoint(r.left + u * r.width, r.top + v * r.height)); }
 }
 for (const svg of [flach, teileBild]) for (const art of ["pointermove", "pointerdown"]) svg.addEventListener(art, (ev) => { const r = svg.getBoundingClientRect(); beide((ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height); });
-// Beim ersten Erscheinen ist schon etwas ausgewählt: der große Knopf
-new IntersectionObserver((x, o) => { if (x[0].isIntersecting) { o.disconnect(); beide(0.605, 0.49); } }, { threshold: 0.9 }).observe(e("teile"));
+// Beim ersten Erscheinen ist schon etwas ausgewählt: die Nase auf dem Bildschirm
+new IntersectionObserver((x, o) => { if (x[0].isIntersecting) { o.disconnect(); beide(0.66, 0.43); } }, { threshold: 0.9 }).observe(e("teile"));
 
 // Ebenen: gleichnamige Gruppen schaltet ein Knopf
 const FARBEN = ["#1d3fd6", "#c2410c", "#0f7a4a", "#a3155f", "#6d28d9", "#0e7490", "#a16207"], gruppen = new Map();
@@ -49,7 +49,7 @@ for (const g of ebenenBild.children) { const n = g.tagName === "g" && g.getAttri
 const STILE = { tonal: "Tonal", flat: "Flat colour", clean: "Clean vector", outline: "Outline", line: "Line art", monochrome: "Monochrome", technical: "Technical drawing", icon: "Icon", blueprint: "Blueprint", duotone: "Duotone", poster: "Poster", halftone: "Halftone", engraving: "Engraving", sticker: "Sticker" };
 for (const [art, name] of Object.entries(STILE)) {
   const k = document.createElement("button"); k.type = "button"; k.textContent = name; k.setAttribute("aria-pressed", art === "line");
-  k.addEventListener("click", () => { for (const x of e("stilwahl").children) x.setAttribute("aria-pressed", x === k); e("stilbild").src = `assets/stile/${art}.svg`; e("stilbild").alt = T(`Radio im Stil ${name}`, `Radio in the ${name} style`); });
+  k.addEventListener("click", () => { for (const x of e("stilwahl").children) x.setAttribute("aria-pressed", x === k); e("stilbild").src = `assets/stile/${art}.svg`; e("stilbild").alt = T(`Retro-Computer im Stil ${name}`, `Retro computer in the ${name} style`); });
   e("stilwahl").append(k);
 }
 

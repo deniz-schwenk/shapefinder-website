@@ -29,18 +29,18 @@
   <div class="heldtext">
     <h1>Das Image-Tracing-Tool, das Teile erkennt</h1>
     <div>
-      <p>Shapefinder macht Image Tracing mit deinem KI-Agenten. Gib ihm ein Foto, und du bekommst ein SVG zurück, in dem der Drehknopf „Main knob“ heißt und eine eigene Ebene ist.</p>
+      <p>Shapefinder macht Image Tracing mit deinem KI-Agenten. Gib ihm ein Foto, und du bekommst ein SVG zurück, in dem der Bildschirm „Screen“ heißt und eine eigene Ebene ist.</p>
       <p class="knoepfe"><a class="knopf voll" href="#einrichten">Einrichten</a> <a class="knopf" href="#vergleich">Unterschied ansehen</a></p>
     </div>
   </div>
   <figure class="tafel schieber">
-    <img src="assets/stile/tonal.svg" width="1344" height="864" alt="Vektorzeichnung eines Röhrenradios mit Holzgehäuse">
-    <img class="foto" src="assets/radio-foto.webp" width="1344" height="864" alt="Foto desselben Röhrenradios">
+    <img src="assets/stile/tonal.svg" width="1136" height="1328" alt="Vektorzeichnung eines beigen Retro-Computers mit lächelndem Gesicht auf dem Bildschirm">
+    <img class="foto" src="assets/computer-foto.webp" width="1136" height="1328" alt="Foto desselben Retro-Computers">
     <span class="griff" aria-hidden="true"></span>
     <input type="range" min="0" max="100" value="50" aria-label="Zwischen Foto und Zeichnung schieben">
-    <figcaption><span>Foto</span><span>SVG, 747 Pfade in 12 benannten Gruppen</span></figcaption>
+    <figcaption><span>Foto</span><span>SVG, 321 Pfade in 8 benannten Gruppen</span></figcaption>
   </figure>
-  <p class="fuss">Ein Foto, gezeichnet von Claude Opus 5.6 mit Shapefinder, nichts von Hand nachgebessert. Der Schriftzug des Herstellers ist im Foto übermalt.</p>
+  <p class="fuss">Ein Foto, gezeichnet von Claude Opus 5.6 mit Shapefinder, nichts von Hand nachgebessert. Das Foto wurde vorher auf den Computer zugeschnitten.</p>
 </section>
 
 <section class="abschnitt" id="vergleich">
@@ -49,8 +49,8 @@
     <p>Klassisches Image Tracing folgt den Farben im Bild. Was dabei herauskommt, sieht dem Foto ähnlich, aber kein Pfad weiß, wozu er gehört. Fahr über eine der beiden Zeichnungen: Dieselbe Stelle wird in beiden ausgewählt.</p>
   </div>
   <div class="paar">
-    <figure><div class="tafel" id="klassisch"></div><figcaption><b id="wort-k">Pfad</b><span>Einfaches Image Tracing nach Farben, 1145 Pfade</span></figcaption></figure>
-    <figure><div class="tafel" id="teile"></div><figcaption><b id="wort-t">Main knob</b><span>Shapefinder, 747 Pfade, jeder in einem Teil</span></figcaption></figure>
+    <figure><div class="tafel" id="klassisch"></div><figcaption><b id="wort-k">Pfad</b><span>Einfaches Image Tracing nach Farben, 994 Pfade</span></figcaption></figure>
+    <figure><div class="tafel" id="teile"></div><figcaption><b id="wort-t">Screen</b><span>Shapefinder, 321 Pfade, jeder in einem Teil</span></figcaption></figure>
   </div>
   <p class="fuss">Links ein eigens gerechnetes Beispiel: 16 Farben, jede zusammenhängende Farbfläche ein Pfad. Es ist keine Ausgabe von Illustrator und schwächer als dessen Bildnachzeichner.</p>
 
@@ -64,7 +64,7 @@
       <tr><th scope="row">Nachbessern</th><td>Regler verstellen, danach Punkte von Hand</td><td>auf die Stelle zeigen und sagen, was nicht stimmt</td></tr>
       <tr><th scope="row">Stile</th><td>Vorgaben für Farben, Graustufen, Schwarzweiß</td><td>vierzehn Zeichenstile, jederzeit umschaltbar</td></tr>
       <tr><th scope="row">Drehen</th><td>eigene Funktion <a href="https://www.adobe.com/learn/illustrator/web/generate-artwork-angles-with-turntable">Turntable</a>, für fertige Illustrationen</td><td>direkt aus dem Foto, <a href="#drehen">experimentell</a></td></tr>
-      <tr><th scope="row">Dauer</th><td>meist Sekunden</td><td>einige Minuten, dieses Radio knapp fünf</td></tr>
+      <tr><th scope="row">Dauer</th><td>meist Sekunden</td><td>einige Minuten, dieser Computer rund fünf</td></tr>
       <tr><th scope="row">Stark bei</th><td>Scans, flacher Grafik, ganzen Szenen</td><td>Fotos eines einzelnen Gegenstands samt Logos und Schrift</td></tr>
       <tr><th scope="row">Du brauchst</th><td>Illustrator</td><td>einen KI-Agenten mit MCP, zum Beispiel Claude Code</td></tr>
     </tbody>
@@ -91,7 +91,7 @@
 <section class="abschnitt" id="ebenen">
   <div class="kopfzeile">
     <h2>Ebenen, wie du sie selbst anlegen würdest</h2>
-    <p>Blende aus, was du nicht brauchst, zum Beispiel die Skala oder den Zierrat am Knopf. Die Namen stehen im SVG, so wie der Agent sie vergeben hat.</p>
+    <p>Blende aus, was du nicht brauchst, zum Beispiel den Smiley oder die Lüftungsschlitze. Die Namen stehen im SVG, so wie der Agent sie vergeben hat.</p>
   </div>
   <div class="ebenen">
     <div class="tafel" id="ebenenbild"></div>
@@ -104,7 +104,7 @@
     <h2>Vierzehn Stile aus derselben Zeichnung</h2>
     <p>Der Agent zeichnet einmal. Danach rechnet dein Rechner jeden Stil, ohne neuen Modellaufruf.</p>
   </div>
-  <div class="tafel stilbild"><img id="stilbild" src="assets/stile/line.svg" width="1344" height="864" alt="Radio im Stil Line art"></div>
+  <div class="tafel stilbild"><img id="stilbild" src="assets/stile/line.svg" width="1136" height="1328" alt="Retro-Computer im Stil Line art"></div>
   <div class="stilwahl" id="stilwahl" role="group" aria-label="Stil"></div>
 </section>
 
@@ -118,7 +118,7 @@
     <figure><div class="tafel"><img src="assets/stelle-vorher.webp" width="860" height="540" loading="lazy" alt="Radio, der Skalenring läuft als ganzer Kreis hinter dem Knopf weiter"></div><figcaption><b>Vorher</b></figcaption></figure>
     <figure><div class="tafel"><img src="assets/stelle-nachher.webp" width="860" height="540" loading="lazy" alt="Radio, der Skalenring endet jetzt rechts am Knopf"></div><figcaption><b>Nachher</b></figcaption></figure>
   </div>
-  <p class="fuss">Dasselbe Radio aus einem anderen, gröberen Lauf.</p>
+  <p class="fuss">Ein Röhrenradio aus einem früheren, gröberen Lauf.</p>
 </section>
 
 <section class="abschnitt probe" id="drehen">
@@ -247,10 +247,10 @@ npm run build</code></pre></li>
 
 <footer>
   <p><b>Shapefinder</b>, „source-available“, frei für nicht gewerbliche Nutzung. <a href="https://github.com/deniz-schwenk/shapefinder-mcp">Quelltext auf GitHub</a>. <a href="https://deniz-schwenk.github.io/portfolio/">Gewerbliche Lizenz und Kontakt</a></p>
-  <p>Fotos: <a href="https://commons.wikimedia.org/wiki/File:Toshiba_Vacuum_tube_Radio.jpg">Röhrenradio</a> von Masaki Ikeda, <a href="https://commons.wikimedia.org/wiki/File:Hairdryer_20101109.jpg">Föhn</a> von Batholith und <a href="https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Pro-Controller-FL.jpg">Controller</a> von Evan-Amos, alle gemeinfrei. Alle über Wikimedia Commons. Schrift: Figtree, <a href="assets/figtree-LICENSE.txt">SIL Open Font License</a>.</p>
-  <p>Unabhängiges Projekt, nicht mit Adobe oder Anthropic verbunden. Adobe und Illustrator sind Marken von Adobe, Claude ist eine Marke von Anthropic.</p>
+  <p>Fotos: Retro-Computer von Petri R auf <a href="https://unsplash.com/photos/SgeRfp8xdfo">Unsplash</a>. <a href="https://commons.wikimedia.org/wiki/File:Toshiba_Vacuum_tube_Radio.jpg">Röhrenradio</a> von Masaki Ikeda, <a href="https://commons.wikimedia.org/wiki/File:Hairdryer_20101109.jpg">Föhn</a> von Batholith und <a href="https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Pro-Controller-FL.jpg">Controller</a> von Evan-Amos, alle gemeinfrei, über Wikimedia Commons. Schrift: Figtree, <a href="assets/figtree-LICENSE.txt">SIL Open Font License</a>.</p>
+  <p>Unabhängiges Projekt, nicht mit Adobe, Apple oder Anthropic verbunden. Adobe und Illustrator sind Marken von Adobe, Apple und Macintosh sind Marken von Apple, Claude ist eine Marke von Anthropic.</p>
 </footer>
-<script src="assets/radio.js"></script>
+<script src="assets/motiv.js"></script>
 <script src="seite.js"></script>
 </body>
 </html>
