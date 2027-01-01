@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shapefinder: image tracing that knows the parts</title>
-<meta name="description" content="Shapefinder turns a photo into a vector drawing with named layers. It runs as an MCP server on your computer, inside the AI agent you already use.">
+<title>Shapefinder: the image tracing tool that knows the parts</title>
+<meta name="description" content="Shapefinder is an image tracing tool. It turns a photo into a vector drawing with named layers. It runs as an MCP server on your computer, inside the AI agent you already use.">
 <link rel="alternate" hreflang="de" href="de.html">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%231d3fd6' stroke-width='3'/%3E%3Cpath fill='white' stroke='%231d3fd6' stroke-width='2' d='M12 1h8v8h-8zM12 23h8v8h-8z'/%3E%3C/svg%3E">
@@ -27,9 +27,9 @@
 <main id="inhalt">
 <section class="held" id="oben">
   <div class="heldtext">
-    <h1>Image tracing that knows the parts</h1>
+    <h1>The image tracing tool that knows the parts</h1>
     <div>
-      <p>Give your AI agent a photo. You get back an SVG in which the dial knob is called “Main knob” and sits on its own layer.</p>
+      <p>Shapefinder does image tracing with your AI agent. Give it a photo and you get back an SVG in which the dial knob is called “Main knob” and sits on its own layer.</p>
       <p class="knoepfe"><a class="knopf voll" href="#einrichten">Set up</a> <a class="knopf" href="#vergleich">See the difference</a></p>
     </div>
   </div>
@@ -45,11 +45,11 @@
 
 <section class="abschnitt" id="vergleich">
   <div class="kopfzeile">
-    <h2>Patches of colour, or parts</h2>
-    <p>Classic tracing follows the colours in the image. The result resembles the photo, but no path knows what it belongs to. Move over either drawing and the same spot is selected in both.</p>
+    <h2>Image tracing by colour, or by parts</h2>
+    <p>Classic image tracing follows the colours in the image. The result resembles the photo, but no path knows what it belongs to. Move over either drawing and the same spot is selected in both.</p>
   </div>
   <div class="paar">
-    <figure><div class="tafel" id="klassisch"></div><figcaption><b id="wort-k">Path</b><span>Simple colour tracing, 1145 paths</span></figcaption></figure>
+    <figure><div class="tafel" id="klassisch"></div><figcaption><b id="wort-k">Path</b><span>Simple image tracing by colour, 1145 paths</span></figcaption></figure>
     <figure><div class="tafel" id="teile"></div><figcaption><b id="wort-t">Main knob</b><span>Shapefinder, 747 paths, each inside a part</span></figcaption></figure>
   </div>
   <p class="fuss">On the left is an example computed for this page: 16 colours, one path per connected patch. It is not Illustrator output, and it is weaker than Illustrator’s Image Trace.</p>
@@ -65,12 +65,12 @@
       <tr><th scope="row">Styles</th><td>presets for colour, greyscale, black and white</td><td>twelve drawing styles, switch at any time</td></tr>
       <tr><th scope="row">Rotation</th><td>separate feature, <a href="https://www.adobe.com/learn/illustrator/web/generate-artwork-angles-with-turntable">Turntable</a>, for finished illustrations</td><td>straight from the photo, <a href="#drehen">experimental</a></td></tr>
       <tr><th scope="row">Time</th><td>usually seconds</td><td>a few minutes, just under five for this radio</td></tr>
-      <tr><th scope="row">Best for</th><td>logos, scans, flat artwork, whole scenes</td><td>photos of a single object</td></tr>
+      <tr><th scope="row">Best for</th><td>scans, flat artwork, whole scenes</td><td>photos of a single object, with its logos and lettering</td></tr>
       <tr><th scope="row">You need</th><td>Illustrator</td><td>an AI agent with MCP, such as Claude Code</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="fuss">For a logo or a scan, keep using Image Trace. It is faster and stays inside the app. Illustrator details are from <a href="https://community.adobe.com/t5/illustrator-discussions/image-trace-2-0-trace-images-with-more-accuracy-and-control/td-p/14914903">Adobe’s description of Image Trace 2.0</a>, as of December 2026.</p>
+  <p class="fuss">For a scan or a logo that is already a flat image file, keep using Image Trace. It is faster and stays inside the app. Illustrator details are from <a href="https://community.adobe.com/t5/illustrator-discussions/image-trace-2-0-trace-images-with-more-accuracy-and-control/td-p/14914903">Adobe’s description of Image Trace 2.0</a>, as of December 2026.</p>
 </section>
 
 <section class="abschnitt auch" id="auch">
@@ -143,7 +143,7 @@
 <section class="abschnitt" id="einrichten">
   <div class="kopfzeile">
     <h2>Set up</h2>
-    <p>Shapefinder is an MCP server: a toolbox your AI agent starts on your computer. The model comes from your subscription, so you don’t need an API key.</p>
+    <p>Shapefinder is an image tracing tool that runs as an MCP server: a toolbox your AI agent starts on your computer. The model comes from your subscription, so you don’t need an API key.</p>
   </div>
   <p class="hinweis"><b>The source code is not public yet.</b> The steps below will work once the repository is open.</p>
   <div class="setup">

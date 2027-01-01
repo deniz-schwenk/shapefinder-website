@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shapefinder: Image Tracing, das Teile erkennt</title>
-<meta name="description" content="Shapefinder macht aus einem Foto eine Vektorzeichnung mit benannten Ebenen. Es läuft als MCP-Server auf deinem Rechner, in dem KI-Agenten, den du schon hast.">
+<title>Shapefinder: das Image-Tracing-Tool, das Teile erkennt</title>
+<meta name="description" content="Shapefinder ist ein Image-Tracing-Tool. Es macht aus einem Foto eine Vektorzeichnung mit benannten Ebenen. Es läuft als MCP-Server auf deinem Rechner, in dem KI-Agenten, den du schon hast.">
 <link rel="alternate" hreflang="de" href="de.html">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%231d3fd6' stroke-width='3'/%3E%3Cpath fill='white' stroke='%231d3fd6' stroke-width='2' d='M12 1h8v8h-8zM12 23h8v8h-8z'/%3E%3C/svg%3E">
@@ -27,9 +27,9 @@
 <main id="inhalt">
 <section class="held" id="oben">
   <div class="heldtext">
-    <h1>Image Tracing, das Teile erkennt</h1>
+    <h1>Das Image-Tracing-Tool, das Teile erkennt</h1>
     <div>
-      <p>Gib deinem KI-Agenten ein Foto. Du bekommst ein SVG zurück, in dem der Drehknopf „Main knob“ heißt und eine eigene Ebene ist.</p>
+      <p>Shapefinder macht Image Tracing mit deinem KI-Agenten. Gib ihm ein Foto, und du bekommst ein SVG zurück, in dem der Drehknopf „Main knob“ heißt und eine eigene Ebene ist.</p>
       <p class="knoepfe"><a class="knopf voll" href="#einrichten">Einrichten</a> <a class="knopf" href="#vergleich">Unterschied ansehen</a></p>
     </div>
   </div>
@@ -45,11 +45,11 @@
 
 <section class="abschnitt" id="vergleich">
   <div class="kopfzeile">
-    <h2>Farbinseln oder Bauteile</h2>
-    <p>Klassisches Tracing folgt den Farben im Bild. Was dabei herauskommt, sieht dem Foto ähnlich, aber kein Pfad weiß, wozu er gehört. Fahr über eine der beiden Zeichnungen: Dieselbe Stelle wird in beiden ausgewählt.</p>
+    <h2>Image Tracing nach Farben oder nach Teilen</h2>
+    <p>Klassisches Image Tracing folgt den Farben im Bild. Was dabei herauskommt, sieht dem Foto ähnlich, aber kein Pfad weiß, wozu er gehört. Fahr über eine der beiden Zeichnungen: Dieselbe Stelle wird in beiden ausgewählt.</p>
   </div>
   <div class="paar">
-    <figure><div class="tafel" id="klassisch"></div><figcaption><b id="wort-k">Pfad</b><span>Einfaches Farbtracing, 1145 Pfade</span></figcaption></figure>
+    <figure><div class="tafel" id="klassisch"></div><figcaption><b id="wort-k">Pfad</b><span>Einfaches Image Tracing nach Farben, 1145 Pfade</span></figcaption></figure>
     <figure><div class="tafel" id="teile"></div><figcaption><b id="wort-t">Main knob</b><span>Shapefinder, 747 Pfade, jeder in einem Teil</span></figcaption></figure>
   </div>
   <p class="fuss">Links ein eigens gerechnetes Beispiel: 16 Farben, jede zusammenhängende Farbfläche ein Pfad. Es ist keine Ausgabe von Illustrator und schwächer als dessen Bildnachzeichner.</p>
@@ -65,12 +65,12 @@
       <tr><th scope="row">Stile</th><td>Vorgaben für Farben, Graustufen, Schwarzweiß</td><td>zwölf Zeichenstile, jederzeit umschaltbar</td></tr>
       <tr><th scope="row">Drehen</th><td>eigene Funktion <a href="https://www.adobe.com/learn/illustrator/web/generate-artwork-angles-with-turntable">Turntable</a>, für fertige Illustrationen</td><td>direkt aus dem Foto, <a href="#drehen">experimentell</a></td></tr>
       <tr><th scope="row">Dauer</th><td>meist Sekunden</td><td>einige Minuten, dieses Radio knapp fünf</td></tr>
-      <tr><th scope="row">Stark bei</th><td>Logos, Scans, flacher Grafik, ganzen Szenen</td><td>Fotos eines einzelnen Gegenstands</td></tr>
+      <tr><th scope="row">Stark bei</th><td>Scans, flacher Grafik, ganzen Szenen</td><td>Fotos eines einzelnen Gegenstands samt Logos und Schrift</td></tr>
       <tr><th scope="row">Du brauchst</th><td>Illustrator</td><td>einen KI-Agenten mit MCP, zum Beispiel Claude Code</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="fuss">Für ein Logo oder einen Scan nimm weiter den Bildnachzeichner. Er ist schneller und bleibt im Programm. Angaben zu Illustrator nach <a href="https://community.adobe.com/t5/illustrator-discussions/image-trace-2-0-trace-images-with-more-accuracy-and-control/td-p/14914903">Adobes Beschreibung von Image Trace 2.0</a>, Stand Dezember 2026.</p>
+  <p class="fuss">Für einen Scan oder ein Logo, das schon als flache Bilddatei vorliegt, nimm weiter den Bildnachzeichner. Er ist schneller und bleibt im Programm. Angaben zu Illustrator nach <a href="https://community.adobe.com/t5/illustrator-discussions/image-trace-2-0-trace-images-with-more-accuracy-and-control/td-p/14914903">Adobes Beschreibung von Image Trace 2.0</a>, Stand Dezember 2026.</p>
 </section>
 
 <section class="abschnitt auch" id="auch">
@@ -143,7 +143,7 @@
 <section class="abschnitt" id="einrichten">
   <div class="kopfzeile">
     <h2>Einrichten</h2>
-    <p>Shapefinder ist ein MCP-Server: ein Werkzeugkasten, den dein KI-Agent auf deinem Rechner startet. Das Modell kommt aus deinem Abo, ein API-Schlüssel ist nicht nötig.</p>
+    <p>Shapefinder ist ein Image-Tracing-Tool und läuft als MCP-Server: ein Werkzeugkasten, den dein KI-Agent auf deinem Rechner startet. Das Modell kommt aus deinem Abo, ein API-Schlüssel ist nicht nötig.</p>
   </div>
   <p class="hinweis"><b>Der Quelltext ist noch nicht öffentlich.</b> Die Schritte unten funktionieren, sobald das Repository frei ist.</p>
   <div class="setup">
