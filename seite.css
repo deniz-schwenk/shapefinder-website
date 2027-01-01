@@ -133,3 +133,4 @@ footer p { max-width: 90ch; } footer p + p { margin-top: 12px; }
   pre { padding: 58px 16px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.auftrag code { white-space: pre-wrap; overflow-wrap: anywhere; }

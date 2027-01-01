@@ -159,11 +159,28 @@
     </div>
     <div class="schritte">
       <div class="reiter" role="tablist" aria-label="Agent">
-        <button role="tab" id="r-code" aria-controls="p-code" aria-selected="true">Claude Code</button>
+        <button role="tab" id="r-agent" aria-controls="p-agent" aria-selected="true">Without a terminal</button>
+        <button role="tab" id="r-code" aria-controls="p-code" aria-selected="false" tabindex="-1">Claude Code</button>
         <button role="tab" id="r-codex" aria-controls="p-codex" aria-selected="false" tabindex="-1">Codex</button>
         <button role="tab" id="r-desktop" aria-controls="p-desktop" aria-selected="false" tabindex="-1">Claude Desktop</button>
       </div>
-      <div role="tabpanel" id="p-code" aria-labelledby="r-code">
+      <div role="tabpanel" id="p-agent" aria-labelledby="r-agent">
+        <ol>
+          <li>Open Claude Code, for example in the Claude desktop app: the Code tab, running on your computer. Paste this text.
+<pre class="auftrag"><code>Install Shapefinder for me. It is an MCP server: https://github.com/deniz-schwenk/shapefinder
+1. Check for git, make, uv and Node.js 22 or newer. Tell me what is missing and install it once I agree.
+2. Clone the repository with --depth 1 into ~/shapefinder.
+3. In that folder, run: make mcp SCOPE=user
+   If you are not Claude Code, follow docs/phase6/einrichten.md for your app instead.
+4. Check with "claude mcp list" that shapefinder is connected.
+Then tell me briefly what you installed and what I need to do next.</code></pre></li>
+          <li>The agent does the rest and asks before it runs commands. It takes a few minutes. On a Mac, a system window may ask to install Apple’s command line tools.</li>
+          <li>Start a new session and name a photo.
+<pre><code>Trace the photo ~/Desktop/cup.jpg with Shapefinder.</code></pre></li>
+        </ol>
+        <p class="stand">The agent must be allowed to run commands on your computer. A normal chat can’t do that. The commands are tested on a Mac with Apple silicon, the desktop app is not.</p>
+      </div>
+      <div role="tabpanel" id="p-code" aria-labelledby="r-code" hidden>
         <ol>
           <li>Download and set up. This takes a few minutes, depending on your connection.
 <pre><code>git clone --depth 1 https://github.com/deniz-schwenk/shapefinder.git
@@ -221,7 +238,7 @@ npm run build</code></pre></li>
   <div class="kopfzeile"><h2>Good to know</h2></div>
   <dl class="wissen">
     <div><dt>Your photos</dt><dd>Shapefinder runs on your computer and sends nothing out itself. Your agent does see the photo, though, and so does the provider of its model.</dd></div>
-    <div><dt>Brands</dt><dd>Shapefinder does not trace logos or makers’ lettering. That spot stays blank.</dd></div>
+    <div><dt>Logos</dt><dd>Shapefinder traces logos and lettering like every other part, each as a layer of its own. To leave one out, tell the agent. The rights to a brand stay with its owner.</dd></div>
     <div><dt>Every run is different</dt><dd>An AI model describes the parts, and it doesn’t do that equally well every time. Check the result before you use it.</dd></div>
     <div><dt>Licence</dt><dd>The code is under MIT, so commercial use is fine. The rights to your photos stay as they are.</dd></div>
   </dl>
