@@ -123,7 +123,20 @@ dt { font-weight: 700; font-size: 20px; } dd { margin-top: 4px; max-width: 58ch;
 footer { margin-top: clamp(88px, 12vw, 176px); padding: 40px var(--rand) 56px; background: var(--tinte); color: #dfe6e5; font-size: 16px; }
 footer p { max-width: 90ch; } footer p + p { margin-top: 12px; }
 
+/* Zeig auf die Stelle: eingekreister Fuß, danach die Korrektur */
+.vorgang { position: relative; }
+.buehne svg { display: block; width: 100%; aspect-ratio: 16 / 9; }
+#ring { fill: none; stroke: var(--wahl); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+#stift { fill: var(--wahl); visibility: hidden; }
+.vorgang blockquote { position: absolute; right: 5%; top: 36%; max-width: 13ch; margin: 0; padding: .7em .9em; border-radius: 14px 14px 14px 3px; background: var(--wahl); color: #fff; font-size: clamp(20px, 2.4vw, 34px); }
+.vorgang figcaption { align-items: center; }
+.vorgang figcaption b { font-size: 20px; }
+.vorgang button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 6px; background: #e6eaea; font: 600 16px/1.2 Figtree, sans-serif; color: var(--tinte); cursor: pointer; }
+.vorgang button:hover { background: var(--tinte); color: #fff; }
+
 @media (max-width: 860px) {
+  .buehne svg { aspect-ratio: 4 / 3; }
+  .vorgang blockquote { position: static; max-width: none; margin-top: 10px; border-radius: 3px 14px 14px 14px; }
   body { font-size: 17px; }
   .held .schieber { max-width: none; margin-top: 28px; }
   .held, .kopfzeile, .auch, .ebenen, .probe, .setup, .wissen { grid-template-columns: minmax(0, 1fr); }

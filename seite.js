@@ -53,6 +53,36 @@ for (const [art, name] of Object.entries(STILE)) {
   e("stilwahl").append(k);
 }
 
+// Zeig auf die Stelle: Alles folgt allein aus der Zeit t in Sekunden, so bleiben Pause und Wiederholung einfach
+{
+  const fig = e("vorgang"), svg = fig.querySelector("svg"), ring = e("ring"), stift = e("stift"), zitat = fig.querySelector("blockquote"), knopf = e("vorgangknopf");
+  const ENDE = 7, EINGEKREIST = 4, lang = ring.getTotalLength(), ruhig = matchMedia("(prefers-reduced-motion: reduce)");
+  const zwischen = (t, a, b) => { const x = Math.max(0, Math.min(1, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+  ring.style.strokeDasharray = lang;
+  let t = 0, zuletzt = 0, laeuft = false;
+  function male() {
+    const r = svg.getBoundingClientRect(), v = r.width / r.height || 16 / 9, breit = v > 1.5, h1 = breit ? 242 : 250;
+    const ganz = [734 - 505 * v, -21, 1010 * v, 1010], nah = [773 - (breit ? 0.38 : 0.5) * h1 * v, 887 - h1 * 0.62, h1 * v, h1], z = zwischen(t, 0.6, 1.9);
+    // Die Breite schrumpft in gleichen Verhältnissen, die Mitte wandert passend dazu: So fährt die Kamera gerade auf den Fuß zu
+    const b = ganz[2] * (nah[2] / ganz[2]) ** z, k = (ganz[2] - b) / (ganz[2] - nah[2]);
+    svg.setAttribute("viewBox", [ganz[0] + (nah[0] - ganz[0]) * k, ganz[1] + (nah[1] - ganz[1]) * k, b, b / v].map((x) => x.toFixed(2)).join(" "));
+    const zug = zwischen(t, 2.1, 3.3), p = ring.getPointAtLength(lang * zug), weg = 1 - zwischen(t, 5.9, 6.3), rede = zwischen(t, 3.4, 3.7);
+    ring.style.strokeDashoffset = lang * (1 - zug); ring.style.opacity = zug ? weg : 0;
+    stift.setAttribute("cx", p.x); stift.setAttribute("cy", p.y); stift.style.visibility = t > 1.9 && t < 3.5 ? "visible" : "hidden";
+    zitat.style.opacity = rede; zitat.style.transform = `translateY(${(1 - rede) * 12}px)`;
+    const neu = zwischen(t, 5.2, 5.9); e("neukreis").setAttribute("r", neu === 1 ? 2000 : neu * 110);
+    e("vorgangwort").textContent = t < 5.5 ? T("Vorher", "Before") : T("Nachher", "After");
+    knopf.textContent = ruhig.matches ? (t < ENDE ? T("Nachher zeigen", "Show after") : T("Vorher zeigen", "Show before")) : laeuft ? "Pause" : t >= ENDE ? T("Noch einmal", "Play again") : T("Abspielen", "Play");
+  }
+  function bild(jetzt) { if (!laeuft) return; t = Math.min(ENDE, t + Math.min(0.1, (jetzt - zuletzt) / 1000)); zuletzt = jetzt; if (t >= ENDE) laeuft = false; male(); if (laeuft) requestAnimationFrame(bild); }
+  const los = () => { if (t >= ENDE) t = 0; laeuft = true; zuletzt = performance.now(); requestAnimationFrame(bild); male(); };
+  knopf.hidden = false;
+  knopf.addEventListener("click", () => { if (ruhig.matches) { laeuft = false; t = t < ENDE ? ENDE : EINGEKREIST; male(); } else if (laeuft) { laeuft = false; male(); } else los(); });
+  addEventListener("resize", male);
+  if (ruhig.matches) t = EINGEKREIST; else new IntersectionObserver((x, o) => { if (x[0].isIntersecting) { o.disconnect(); los(); } }, { threshold: 0.6 }).observe(svg);
+  male();
+}
+
 // Drehen: 36 Richtungen in drei Höhen, vorab gerechnet
 let seite = 0, hoehe = 1; const bild = (h, s) => `assets/dreh/h${h}s${String(s * 10).padStart(3, "0")}.webp`;
 function zeige() {
